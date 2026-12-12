@@ -78,3 +78,70 @@
 .tz-dd-lien a{color:#1F5A2C;font-weight:700}
 @media (prefers-reduced-motion: reduce){.tz-dd-p{animation:none}.tz-dd-b,.tz-dd-b svg{transition:none}}
 .tz-dd-choisi .tz-dd-b:focus-visible{outline-color:#1F5A2C}
+
+/* Ligne du haut : recherche + menu des communes */
+.tz-f-l1{display:flex;flex-wrap:wrap;gap:10px}
+.tz-f-l1>*{flex:1 1 260px;min-width:0}
+.tz-f-l1 .tz-dd{max-width:none}
+.tz-rech{position:relative;display:block}
+.tz-rech svg{position:absolute;z-index:1;left:16px;top:50%;transform:translateY(-50%);pointer-events:none}
+.tz-rech input{width:100%;box-sizing:border-box;min-height:48px;padding:0 16px 0 44px;border:0;border-radius:24px;font:600 16px/1.2 'Bricolage Grotesque',system-ui,sans-serif;color:#1D2A20;
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1.5px #E6DFCB,0 14px 30px -22px rgba(29,42,32,.5);transition:box-shadow .2s ease}
+.tz-rech input::placeholder{color:#5C6B5F;font-weight:500}
+.tz-rech input:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1.5px #2F7A3D,0 14px 30px -22px rgba(29,42,32,.5)}
+.tz-rech input:focus{outline:3px solid #F5B800;outline-offset:2px}
+.tz-dd-lien{margin:-4px 0 0}
+
+/* Plus de filtres */
+.tz-plus{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#FBF7EC;box-shadow:inset 0 0 0 1.5px #E6DFCB;
+  font:700 15px/1 'Bricolage Grotesque',system-ui,sans-serif;color:#1D2A20;cursor:pointer}
+.tz-plus:hover{box-shadow:inset 0 0 0 1.5px #2F7A3D}
+.tz-plus:focus-visible{outline:3px solid #F5B800;outline-offset:2px}
+.tz-plus svg{transition:transform .25s ease}.tz-plus-o svg{transform:rotate(180deg)}
+.tz-plus-n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#1F5A2C;color:#fff;font-style:normal;font-size:12px;font-weight:800}
+.tz-plus-p{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:18px;background:#FBF7EC;box-shadow:inset 0 0 0 1px #E6DFCB;animation:tzdd .28s cubic-bezier(.3,1.4,.5,1);transform-origin:top center}
+.tz-plus-p .tz-ch label{background:#FFFFFF}
+.tz-plus-p .tz-ch label.tz-on{background:#F5B800}
+.tz-plus-note{margin:0;font-size:13px;line-height:1.45;color:#5C6B5F}
+/* Interrupteur « Ouvert maintenant » */
+.tz-sw{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:16px;font-weight:700;color:#1D2A20;cursor:pointer;align-self:flex-start}
+.tz-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.tz-sw-t{position:relative;width:52px;height:30px;border-radius:999px;background:#E6DFCB;box-shadow:inset 0 1px 2px rgba(29,42,32,.18);transition:background-color .2s ease;flex:0 0 auto}
+.tz-sw-t::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(29,42,32,.25);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.tz-sw input:checked+.tz-sw-t{background:#2F7A3D}
+.tz-sw input:checked+.tz-sw-t::after{transform:translateX(22px)}
+.tz-sw input:focus-visible+.tz-sw-t{outline:3px solid #F5B800;outline-offset:2px}
+
+/* Bas du bloc : compteur, effacer, replier */
+.tz-bas{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.tz-bas .tz-compte{margin:0;font-weight:700;color:#1D2A20}
+.tz-eff,.tz-repl,.tz-eff2{min-height:36px;padding:0 4px;border:0;background:none;font:700 14px/1 'Bricolage Grotesque',system-ui,sans-serif;color:#1F5A2C;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tz-repl{margin-left:auto}
+.tz-eff:focus-visible,.tz-repl:focus-visible,.tz-eff2:focus-visible{outline:3px solid #F5B800;outline-offset:2px;border-radius:6px}
+.tz-vide{padding:22px;border-radius:18px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E6DFCB;text-align:center}
+.tz-vide p{margin:0 0 6px;font-weight:700}
+/* Pendant un filtrage : seulement les lieux */
+.tz-filtre>:not(details){display:none!important}
+
+/* Statut en direct (texte + couleur) */
+.tz-st{display:inline-flex;align-items:center;gap:6px;margin-left:6px;padding:3px 10px;border-radius:999px;font:700 13px/1.2 'Bricolage Grotesque',sans-serif;white-space:nowrap;vertical-align:middle}
+.tz-st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.tz-st-ouvert{background:#EAF3EC;color:#1F5A2C}
+.tz-st-bientot{background:#FFF4D1;color:#6B4E00}
+.tz-st-ferme{background:#F1EFE9;color:#5C6B5F}
+
+/* Barre flottante en verre */
+.tz-barre{position:fixed;z-index:40;left:50%;bottom:18px;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-radius:999px;
+  background:rgba(251,247,236,.7);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(230,223,203,.9),0 18px 40px -16px rgba(29,42,32,.45);
+  transform:translate(-50%,140%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .25s ease;max-width:calc(100vw - 24px);box-sizing:border-box}
+.tz-barre-on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.tz-barre-n{font-size:14px;font-weight:700;color:#1D2A20;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tz-barre button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 16px;border:0;border-radius:999px;cursor:pointer;font:700 15px/1 'Bricolage Grotesque',system-ui,sans-serif;color:#1D2A20}
+.tz-barre-f{background:#F5B800}
+.tz-barre-h{background:#FFFFFF;padding:0!important;box-shadow:inset 0 0 0 1px #E6DFCB}
+.tz-barre button:focus-visible{outline:3px solid #1F5A2C;outline-offset:2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tz-barre,.tz-rech input,.tz-dd-b{background:#FFFFFF}}
+@media (max-width:767px){.tz-barre{bottom:12px}.tz-f{padding:14px}.tz-repl{margin-left:0}}
+@media (prefers-reduced-motion: reduce){.tz-barre,.tz-sw-t,.tz-sw-t::after,.tz-plus svg{transition:none}.tz-plus-p{animation:none}}
