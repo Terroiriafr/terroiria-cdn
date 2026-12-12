@@ -48,3 +48,33 @@
 .tz-riche .tz-acc ul{margin:0 0 16px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion: reduce){.tz-chev{transition:none}}
+
+/* Menu déroulant des communes (pages département et type) : le bouton et la liste forment une seule pièce de « verre » */
+.tz-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tz-dd{position:relative;max-width:420px}
+.tz-dd-b{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:0 16px 0 20px;border:0;border-radius:24px;cursor:pointer;font:700 16px/1.2 'Bricolage Grotesque',system-ui,sans-serif;color:#1D2A20;text-align:left;
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1.5px #E6DFCB,0 14px 30px -22px rgba(29,42,32,.5);transition:border-radius .2s ease,box-shadow .2s ease,background-color .2s ease}
+.tz-dd-b:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1.5px #2F7A3D,0 14px 30px -22px rgba(29,42,32,.5)}
+.tz-dd-b:focus-visible{outline:3px solid #F5B800;outline-offset:2px}
+.tz-dd-b svg{transition:transform .25s ease;flex:0 0 auto}
+.tz-dd-choisi .tz-dd-b{background:#F5B800;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 30px -22px rgba(29,42,32,.5)}
+.tz-dd-o .tz-dd-b{border-radius:24px 24px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 1.5px 0 0 #E6DFCB,inset -1.5px 0 0 #E6DFCB,inset 0 1.5px 0 #E6DFCB}
+.tz-dd-o .tz-dd-b svg{transform:rotate(180deg)}
+.tz-dd-p{position:absolute;z-index:20;left:0;right:0;top:100%;padding:6px 8px 10px;border-radius:0 0 24px 24px;
+  background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:inset 1.5px 0 0 #E6DFCB,inset -1.5px 0 0 #E6DFCB,inset 0 -1.5px 0 #E6DFCB,0 30px 50px -28px rgba(29,42,32,.55);
+  transform-origin:top center;animation:tzdd .28s cubic-bezier(.3,1.4,.5,1)}
+.tz-dd-p::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:#E6DFCB}
+@keyframes tzdd{from{opacity:0;transform:scaleY(.6)}to{opacity:1;transform:none}}
+.tz-dd-s input{width:100%;box-sizing:border-box;min-height:44px;margin:6px 0 6px;padding:0 14px;border:0;border-radius:14px;background:#FBF7EC;box-shadow:inset 0 0 0 1.5px #E6DFCB;font:500 16px/1.2 'Bricolage Grotesque',system-ui,sans-serif;color:#1D2A20}
+.tz-dd-s input:focus{outline:3px solid #F5B800;outline-offset:1px}
+.tz-dd-p ul{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto;border:0!important}
+.tz-dd-p li{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;padding:0 12px!important;border:0!important;border-radius:12px;cursor:pointer;font-size:16px;font-weight:600;color:#1D2A20!important}
+.tz-dd-p li:hover,.tz-dd-p li.tz-dd-a{background:#EAF3EC}
+.tz-dd-p li[aria-selected="true"]{background:#FFF4D1;font-weight:800}
+.tz-dd-n{font-size:13px;font-weight:700;color:#5C6B5F;padding:2px 8px;border-radius:999px;background:#FBF7EC}
+.tz-dd-lien{margin:10px 0 0;font-size:15px}
+.tz-dd-lien a{color:#1F5A2C;font-weight:700}
+@media (prefers-reduced-motion: reduce){.tz-dd-p{animation:none}.tz-dd-b,.tz-dd-b svg{transition:none}}
+.tz-dd-choisi .tz-dd-b:focus-visible{outline-color:#1F5A2C}

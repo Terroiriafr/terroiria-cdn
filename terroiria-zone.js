@@ -64,6 +64,8 @@
     if (t) ul.querySelectorAll('li[data-v]').forEach(function (li) { if (!li.getAttribute('data-t')) li.setAttribute('data-t', t); });
     var d = document.createElement('details');
     d.className = 'tz-acc'; d.open = true;
+    d.setAttribute('data-c', (h3.textContent || '').replace(/\(\d+\)\s*$/, '').trim());
+    var lienC = h3.querySelector('a'); if (lienC) d.setAttribute('data-href', lienC.getAttribute('href'));
     var s = document.createElement('summary');
     h3.parentNode.insertBefore(d, h3);
     s.appendChild(h3);
@@ -71,6 +73,8 @@
     d.appendChild(s); d.appendChild(ul);
     groupes.push(d);
   });
+
+  var niveau = (document.querySelector('[data-tz-niveau]') || { getAttribute: function () { return ''; } }).getAttribute('data-tz-niveau') || '';
 
   // 3. Filtres (seulement les valeurs présentes sur la page)
   var typesPresents = ORDRE_T.filter(function (t) { return lieux.some(function (li) { return li.getAttribute('data-t') === t; }); });
@@ -86,6 +90,15 @@
   var html = '';
   if (typesPresents.length > 1) html += bloc('tz-t', 'Type de lieu', typesPresents, function (t) { return LIB_T[t]; });
   if (nivPresents.length > 1) html += bloc('tz-v', 'Niveau de vérification', nivPresents, function (k) { return badge(nivParK[k]); }, true);
+  var communes = groupes.filter(function (d) { return !typeDuTitre(d.querySelector('h3')); });
+  var avecCommunes = /departement|type/.test(niveau) && communes.length > 3;
+  if (avecCommunes) {
+    html = '<fieldset class="tz-dd-f"><legend id="tz-dd-l">Commune</legend><div class="tz-dd">' +
+      '<button type="button" class="tz-dd-b" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="tz-dd-l tz-dd-v"><span id="tz-dd-v">Toutes les communes</span>' +
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D2A20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>' +
+      '<div class="tz-dd-p" hidden><label class="tz-dd-s"><span class="tz-vh">Chercher une commune</span><input type="search" placeholder="Chercher une commune" autocomplete="off"></label>' +
+      '<ul role="listbox" aria-label="Communes" tabindex="-1"></ul></div></div><p class="tz-dd-lien" hidden></p></fieldset>' + html;
+  }
   if (!html) return;
   var form = document.createElement('div');
   form.className = 'tz-f'; form.setAttribute('role', 'group'); form.setAttribute('aria-label', 'Filtrer les lieux');
@@ -97,21 +110,81 @@
   function appliquer() {
     var t = (form.querySelector('input[name="tz-t"]:checked') || {}).value || '';
     var v = (form.querySelector('input[name="tz-v"]:checked') || {}).value || '';
+    var c = communeChoisie;
     var n = 0;
     lieux.forEach(function (li) {
-      var ok = (!t || li.getAttribute('data-t') === t) && (!v || li.getAttribute('data-v') === v);
+      var g = li.closest('details.tz-acc');
+      var okC = !c || (g && g.getAttribute('data-c') === c) || (!g && false);
+      var ok = (!t || li.getAttribute('data-t') === t) && (!v || li.getAttribute('data-v') === v) && (!c || okC);
       li.hidden = !ok; if (ok) n++;
     });
-    groupes.forEach(function (d) { d.hidden = !d.querySelector('li[data-v]:not([hidden])'); });
+    groupes.forEach(function (d) { d.hidden = !d.querySelector('li[data-v]:not([hidden])'); if (c && !d.hidden) d.open = true; });
     form.querySelectorAll('label').forEach(function (l) { l.classList.toggle('tz-on', l.querySelector('input').checked); });
-    compte.textContent = (t || v) ? (n === 0 ? 'Aucun lieu ne correspond à ces filtres.' : n + (n > 1 ? ' lieux affichés' : ' lieu affiché')) : '';
+    compte.textContent = (t || v || c) ? (n === 0 ? 'Aucun lieu ne correspond à ces filtres.' : n + (n > 1 ? ' lieux affichés' : ' lieu affiché')) : '';
   }
-  form.addEventListener('change', appliquer);
+  var communeChoisie = '';
+  form.addEventListener('change', function (e) { if (e.target.type === 'radio') appliquer(); });
+
+  if (avecCommunes) {
+    var dd = form.querySelector('.tz-dd'), btn = dd.querySelector('.tz-dd-b'), pan = dd.querySelector('.tz-dd-p'),
+      liste = pan.querySelector('ul'), rech = pan.querySelector('input'), val = dd.querySelector('#tz-dd-v'),
+      lienP = form.querySelector('.tz-dd-lien');
+    var opts = [{ c: '', n: lieux.length, lib: 'Toutes les communes' }].concat(communes.map(function (d) {
+      return { c: d.getAttribute('data-c'), n: d.querySelectorAll('li[data-v]').length, href: d.getAttribute('data-href'), lib: d.getAttribute('data-c') };
+    }).sort(function (a, b) { return a.c.localeCompare(b.c, 'fr'); }));
+    var sansAccent = function (x) { return x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+    opts.forEach(function (o, i) {
+      var li = document.createElement('li');
+      li.setAttribute('role', 'option'); li.id = 'tz-dd-o' + i; li.setAttribute('data-i', i);
+      li.innerHTML = '<span>' + o.lib.replace(/[<&]/g, '') + '</span><span class="tz-dd-n">' + o.n + '</span>';
+      li.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      liste.appendChild(li);
+    });
+    var actif = 0;
+    var visibles = function () { return Array.prototype.filter.call(liste.children, function (li) { return !li.hidden; }); };
+    function marquer(li) {
+      Array.prototype.forEach.call(liste.children, function (x) { x.classList.toggle('tz-dd-a', x === li); });
+      if (li) { rech.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({ block: 'nearest' }); }
+    }
+    function ouvrir() {
+      pan.hidden = false; btn.setAttribute('aria-expanded', 'true'); dd.classList.add('tz-dd-o');
+      rech.value = ''; filtrerListe(); rech.focus();
+      marquer(liste.querySelector('[aria-selected="true"]'));
+    }
+    function fermer(rendreFocus) {
+      pan.hidden = true; btn.setAttribute('aria-expanded', 'false'); dd.classList.remove('tz-dd-o');
+      if (rendreFocus) btn.focus();
+    }
+    function choisir(li) {
+      var o = opts[+li.getAttribute('data-i')];
+      communeChoisie = o.c; val.textContent = o.lib;
+      Array.prototype.forEach.call(liste.children, function (x) { x.setAttribute('aria-selected', x === li ? 'true' : 'false'); });
+      dd.classList.toggle('tz-dd-choisi', !!o.c);
+      if (o.href) { lienP.innerHTML = '<a href="' + o.href + '">Ouvrir la page ' + o.lib.replace(/[<&]/g, '') + ' →</a>'; lienP.hidden = false; }
+      else lienP.hidden = true;
+      fermer(true); appliquer();
+    }
+    function filtrerListe() {
+      var q = sansAccent(rech.value.trim());
+      Array.prototype.forEach.call(liste.children, function (li, i) { li.hidden = !!q && (i === 0 || sansAccent(opts[i].lib).indexOf(q) === -1); });
+      marquer(visibles()[0]);
+    }
+    btn.addEventListener('click', function () { pan.hidden ? ouvrir() : fermer(true); });
+    rech.addEventListener('input', filtrerListe);
+    rech.addEventListener('keydown', function (e) {
+      var vs = visibles(), cur = liste.querySelector('.tz-dd-a'), i = vs.indexOf(cur);
+      if (e.key === 'ArrowDown') { e.preventDefault(); marquer(vs[Math.min(i + 1, vs.length - 1)]); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); marquer(vs[Math.max(i - 1, 0)]); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (cur) choisir(cur); }
+      else if (e.key === 'Escape') { e.preventDefault(); fermer(true); }
+    });
+    liste.addEventListener('click', function (e) { var li = e.target.closest('[role="option"]'); if (li) choisir(li); });
+    document.addEventListener('click', function (e) { if (!pan.hidden && !dd.contains(e.target)) fermer(false); });
+  }
 
   // 4. Forme de la zone en fond (fichier SVG du dépôt, par slug de page)
   var slug = (location.pathname.match(/\/circuit-court\/([a-z0-9-]+)/) || [])[1];
   var wrap = document.querySelector('.tz-wrap');
-  var niveau = (document.querySelector('[data-tz-niveau]') || {}).getAttribute ? document.querySelector('[data-tz-niveau]').getAttribute('data-tz-niveau') : '';
   if (slug && wrap && BASE && window.fetch) {
     fetch(BASE + 'formes/' + slug + '.svg').then(function (r) { return r.ok ? r.text() : ''; }).then(function (svg) {
       if (!svg || svg.indexOf('<svg') !== 0) return;
