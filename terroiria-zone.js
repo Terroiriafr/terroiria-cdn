@@ -360,7 +360,9 @@
       f.className = 'tz-forme' + (/departement|type/.test(niveau) ? ' tz-forme--dep' : '');
       f.setAttribute('aria-hidden', 'true');
       f.innerHTML = '<div>' + svg + '</div>';
-      wrap.insertBefore(f, wrap.firstChild);
+      // Sur ordinateur la forme est en fond (position absolue) ; sur téléphone elle s'affiche centrée, juste avant le bouton « Voir sur la carte »
+      var intro = wrap.querySelector('.tz-intro');
+      if (intro) intro.parentNode.insertBefore(f, intro.nextSibling); else wrap.insertBefore(f, wrap.firstChild);
     }).catch(function () {});
   }
 })();
