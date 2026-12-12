@@ -93,11 +93,13 @@
   var communes = groupes.filter(function (d) { return !typeDuTitre(d.querySelector('h3')); });
   var avecCommunes = /departement|type/.test(niveau) && communes.length > 3;
   if (avecCommunes) {
-    html = '<fieldset class="tz-dd-f"><legend id="tz-dd-l">Commune</legend><div class="tz-dd">' +
-      '<button type="button" class="tz-dd-b" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="tz-dd-l tz-dd-v"><span id="tz-dd-v">Toutes les communes</span>' +
+    var estParis = /\/circuit-court\/[a-z-]*paris/.test(location.pathname);
+    var motC = estParis ? 'arrondissement' : 'commune';
+    html = '<fieldset class="tz-dd-f"><legend id="tz-dd-l">' + (estParis ? 'Arrondissement' : 'Commune') + '</legend><div class="tz-dd">' +
+      '<button type="button" class="tz-dd-b" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="tz-dd-l tz-dd-v"><span id="tz-dd-v">' + (estParis ? 'Tous les arrondissements' : 'Toutes les communes') + '</span>' +
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D2A20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>' +
-      '<div class="tz-dd-p" hidden><label class="tz-dd-s"><span class="tz-vh">Chercher une commune</span><input type="search" placeholder="Chercher une commune" autocomplete="off"></label>' +
-      '<ul role="listbox" aria-label="Communes" tabindex="-1"></ul></div></div><p class="tz-dd-lien" hidden></p></fieldset>' + html;
+      '<div class="tz-dd-p" hidden><label class="tz-dd-s"><span class="tz-vh">Chercher</span><input type="search" placeholder="Chercher ' + (estParis ? 'un arrondissement' : 'une commune') + '" autocomplete="off"></label>' +
+      '<ul role="listbox" aria-label="' + (estParis ? 'Arrondissements' : 'Communes') + '" tabindex="-1"></ul></div></div><p class="tz-dd-lien" hidden></p></fieldset>' + html;
   }
   if (!html) return;
   var form = document.createElement('div');
@@ -129,9 +131,10 @@
     var dd = form.querySelector('.tz-dd'), btn = dd.querySelector('.tz-dd-b'), pan = dd.querySelector('.tz-dd-p'),
       liste = pan.querySelector('ul'), rech = pan.querySelector('input'), val = dd.querySelector('#tz-dd-v'),
       lienP = form.querySelector('.tz-dd-lien');
-    var opts = [{ c: '', n: lieux.length, lib: 'Toutes les communes' }].concat(communes.map(function (d) {
+    var estP = /paris/.test(location.pathname);
+    var opts = [{ c: '', n: lieux.length, lib: estP ? 'Tous les arrondissements' : 'Toutes les communes' }].concat(communes.map(function (d) {
       return { c: d.getAttribute('data-c'), n: d.querySelectorAll('li[data-v]').length, href: d.getAttribute('data-href'), lib: d.getAttribute('data-c') };
-    }).sort(function (a, b) { return a.c.localeCompare(b.c, 'fr'); }));
+    }).sort(function (a, b) { return a.c.localeCompare(b.c, 'fr', { numeric: true }); }));
     var sansAccent = function (x) { return x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
     opts.forEach(function (o, i) {
       var li = document.createElement('li');
