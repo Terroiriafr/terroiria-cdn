@@ -200,32 +200,7 @@
   var I = '!important';
   var chemin = location.pathname.replace(/\/$/, '') || '/';
   var css = [
-    // 4-5. Accueil et toutes les pages : plus d'icônes qui flottent, de souligné jaune, de fondus au défilement
-    '.tf-flotte{display:none' + I + '}',
-    '.tf-souligne::after{display:none' + I + '}h1 .tf-hl,h1 .tf-souligne{color:inherit' + I + '}',
-    '.tr-pg>section,.tr-pg section{animation:none' + I + ';opacity:1' + I + ';transform:none' + I + '}',
-    '.tf-heromap .tf-mk-sel::before{animation:none' + I + '}',
-    '.tf-pret .tf-bdg{opacity:1' + I + '}.tf-bcard .tf-bdg,.tf-bcard .tf-bdg::after{animation:none' + I + '}',
-    // 9. Surlignages jaunes -> gras simple ; étiquettes en capitales -> minuscules grasses
-    '.tf-mark{background:none' + I + ';padding:0' + I + ';border-radius:0' + I + ';color:inherit' + I + ';font-weight:700' + I + '}',
-    '.tf-eyebrow,.tf-cap{text-transform:none' + I + ';letter-spacing:0' + I + ';font-size:15px' + I + '}',
-    '.tr-sans-capitales{text-transform:none' + I + ';letter-spacing:0' + I + '}',
-    // 4. Une seule ligne de preuve sous la recherche (accueil)
-    '.tr-preuve{margin:28px 0 0;padding-top:20px;border-top:1px solid #E6DFCB;font-size:16px;line-height:1.5;color:#3F4D42}',
-    '.tr-preuve b{color:#1F5A2C;font-weight:800}',
-    // 3. À propos : chiffres en Bricolage Grotesque, une ligne sobre sans cartes colorées
-    '.tf-stats{display:flex' + I + ';flex-wrap:wrap' + I + ';gap:12px 0' + I + ';border-top:1px solid #E6DFCB;border-bottom:1px solid #E6DFCB;padding:20px 0}',
-    '.tf-stat{flex:1 1 180px' + I + ';padding:0 24px 0 0' + I + ';border-radius:0' + I + ';background:none' + I + ';color:#1D2A20' + I + ';overflow:visible' + I + '}',
-    '.tf-stat:nth-child(even){background:none' + I + ';color:#1D2A20' + I + '}',
-    '.tf-stat::after,.tf-stat:nth-child(even)::after{display:none' + I + '}',
-    '.tf-stat+.tf-stat{padding-left:24px' + I + ';border-left:1px solid #E6DFCB}',
-    '.tf-stat-n,.tf-stat:nth-child(even) .tf-stat-n{font-family:"Bricolage Grotesque",system-ui,sans-serif' + I + ';font-style:normal' + I + ';font-weight:800' + I + ';font-size:40px' + I + ';letter-spacing:-.02em' + I + ';color:#1F5A2C' + I + '}',
-    '.tf-stat *{color:inherit}.tf-stat .tf-stat-n{color:#1F5A2C' + I + '}',
-    '@media (max-width:560px){.tf-stat+.tf-stat{padding-left:0' + I + ';border-left:0' + I + '}.tf-stat{flex-basis:50%' + I + '}}',
-    // 12. Téléphone : 3 pastilles sur l'accueil, dégradé au bout des onglets qui défilent
-    '@media (max-width:480px){.tr-pastilles a:nth-child(n+4){display:none' + I + '}}',
-    '@media (max-width:760px){.tr-glisse.tr-suite{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}}',
-    // 11. Texte caché pour les lecteurs d'écran
+    // Design remis comme avant le 18/12 à 14 h 40 (demande de Jules à 14 h 47) : on ne garde que l'invisible
     '.tr-lecteur{position:absolute' + I + ';width:1px' + I + ';height:1px' + I + ';overflow:hidden' + I + ';clip:rect(0 0 0 0)' + I + ';white-space:nowrap' + I + '}',
     // 1. Message « membre fondateur » après 3 pages vues : non bloquant, refermable
     '.tr-membre{position:fixed;z-index:60;right:20px;bottom:20px;width:min(380px,calc(100vw - 32px));padding:20px 20px 18px;border-radius:16px;background:#FFFFFF;color:#1D2A20;box-shadow:0 0 0 1px #E6DFCB,0 18px 40px -18px rgba(29,42,32,.45);font:400 16px/1.45 "Bricolage Grotesque",system-ui,sans-serif;transition:opacity .25s ease,transform .25s ease}',
@@ -247,30 +222,7 @@
 
   function quand(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); }
 
-  // Le texte d'exemple de la recherche reste fixe (il ne « se tape » plus tout seul)
-  function rechercheFixe() {
-    var q = document.getElementById('q');
-    if (!q || q.__trFixe) return; q.__trFixe = 1;
-    var t = 'Ta ville, ton quartier ou un produit';
-    q.setAttribute('placeholder', t);
-    try { Object.defineProperty(q, 'placeholder', { configurable: true, get: function () { return t; }, set: function () {} }); } catch (e) {}
-  }
-
   quand(function () {
-    rechercheFixe();
-
-    // 4. Accueil : les 3 cartes de chiffres deviennent une ligne ; l'épingle emoji disparaît
-    var compte = document.querySelector('.tr-pg [data-tf-compte]');
-    var bloc = compte && compte.closest('p') && compte.closest('p').parentNode;
-    if (bloc && bloc.children.length === 3 && /gratuit/.test(bloc.textContent)) {
-      var n = compte.textContent.trim() || compte.getAttribute('data-tf-compte');
-      var p = document.createElement('p'); p.className = 'tr-preuve';
-      p.innerHTML = '<b><span data-tf-compte="' + compte.getAttribute('data-tf-compte') + '">' + n + '</span> lieux</b> sur la carte · gratuit, sans inscription · chaque info datée et sourcée';
-      bloc.parentNode.replaceChild(p, bloc);
-    }
-    document.querySelectorAll('.tf-heromap span').forEach(function (s) {
-      if (s.children.length === 0 && /^\s*📍/.test(s.textContent)) s.textContent = s.textContent.replace(/^\s*📍\s*/, '');
-    });
     // 11. L'aperçu de carte se lit comme il s'affiche
     document.querySelectorAll('a.tf-heromap[aria-label]').forEach(function (a) { a.removeAttribute('aria-label'); });
 
@@ -279,27 +231,11 @@
     document.querySelectorAll('a.tf-pill[href^="/carte?q="]').forEach(function (a) {
       var cle = a.getAttribute("href").slice(9);
       if (pages[cle]) a.setAttribute('href', pages[cle]);
-      if (a.parentNode) a.parentNode.classList.add('tr-pastilles');
     });
-
-    // 9. Étiquettes en capitales écrites dans la page (style en ligne)
-    document.querySelectorAll('[style*="uppercase"]').forEach(function (e) { e.classList.add('tr-sans-capitales'); });
 
     // 11. Zone de contenu principal et titre principal
     var racineLieu = document.querySelector('[data-tr-lieu]');
     if (!document.querySelector('main,[role=main]') && racineLieu) racineLieu.setAttribute('role', 'main');
-    var enTete = [].filter.call(document.querySelectorAll('.w-embed header'), function (h) { return h.nextElementSibling && h.nextElementSibling.tagName === 'SECTION'; })[0];
-    if (!document.querySelector('main,[role=main]') && enTete) {
-      var pg = enTete.parentNode;
-      var haut = enTete;
-      var debut = haut ? haut.nextElementSibling : pg.firstElementChild;
-      if (debut) {
-        var m = document.createElement('main'); m.id = 'contenu';
-        var x = debut;
-        while (x && x.tagName !== 'FOOTER' && !(x.matches && x.matches('script,style,.tr-membre'))) { var suiv = x.nextElementSibling; m.appendChild(x); x = suiv; }
-        pg.insertBefore(m, x || null);
-      }
-    }
     if (!document.querySelector('h1')) {
       var cible = document.querySelector('main,[role=main]') || document.body;
       var h = document.createElement('h1'); h.className = 'tr-lecteur';
@@ -311,12 +247,6 @@
       document.querySelectorAll('iframe[src*="beehiiv"]:not([title])').forEach(function (f) { f.setAttribute('title', 'Inscription à la lettre Terroiria'); });
       if (++essais > 20) clearInterval(tIf);
     }, 500);
-
-    // 12. Onglets qui défilent : léger dégradé tant qu'il reste des onglets à droite
-    document.querySelectorAll('.tr-glisse').forEach(function (g) {
-      function maj() { g.classList.toggle('tr-suite', g.scrollLeft + g.clientWidth < g.scrollWidth - 4); }
-      g.addEventListener('scroll', maj, { passive: true }); window.addEventListener('resize', maj); maj();
-    });
 
     membre();
   });
