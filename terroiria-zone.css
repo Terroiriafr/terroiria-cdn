@@ -7,9 +7,9 @@
 .tz-forme svg{display:block;width:100%;height:auto;overflow:hidden}
 .tz-page{overflow-x:clip}
 @media (max-width:767px){
-  .tz-forme,.tz-forme--dep{position:absolute;z-index:-1;top:0;bottom:0;left:0;right:0;width:auto;max-width:none;margin:0}
-  .tz-forme>div,.tz-forme--dep>div{position:sticky;top:110px;opacity:.3}
-  .tz-forme svg{width:min(92vw,420px);height:auto;margin:0 auto}
+  .tz-forme,.tz-forme--dep{position:absolute;z-index:-1;top:84px;bottom:0;right:-110px;left:auto;width:280px;max-width:none;margin:0}
+  .tz-forme>div,.tz-forme--dep>div{position:sticky;top:96px;opacity:.55}
+  .tz-forme svg{width:100%;height:auto}
 }
 
 /* Filtres */
