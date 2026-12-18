@@ -192,3 +192,180 @@
     });
   });
 })();
+
+/* Revue du site du 18/12/2026, décisions de Jules (11h59) — plan d'action, points 1 à 12.
+   Tout est réversible : retirer ce bloc rend le site comme avant. */
+(function () {
+  if (window.__trRevue) return; window.__trRevue = 1;
+  var I = '!important';
+  var chemin = location.pathname.replace(/\/$/, '') || '/';
+  var css = [
+    // 4-5. Accueil et toutes les pages : plus d'icônes qui flottent, de souligné jaune, de fondus au défilement
+    '.tf-flotte{display:none' + I + '}',
+    '.tf-souligne::after{display:none' + I + '}h1 .tf-hl,h1 .tf-souligne{color:inherit' + I + '}',
+    '.tr-pg>section,.tr-pg section{animation:none' + I + ';opacity:1' + I + ';transform:none' + I + '}',
+    '.tf-heromap .tf-mk-sel::before{animation:none' + I + '}',
+    '.tf-pret .tf-bdg{opacity:1' + I + '}.tf-bcard .tf-bdg,.tf-bcard .tf-bdg::after{animation:none' + I + '}',
+    // 9. Surlignages jaunes -> gras simple ; étiquettes en capitales -> minuscules grasses
+    '.tf-mark{background:none' + I + ';padding:0' + I + ';border-radius:0' + I + ';color:inherit' + I + ';font-weight:700' + I + '}',
+    '.tf-eyebrow,.tf-cap{text-transform:none' + I + ';letter-spacing:0' + I + ';font-size:15px' + I + '}',
+    '.tr-sans-capitales{text-transform:none' + I + ';letter-spacing:0' + I + '}',
+    // 4. Une seule ligne de preuve sous la recherche (accueil)
+    '.tr-preuve{margin:28px 0 0;padding-top:20px;border-top:1px solid #E6DFCB;font-size:16px;line-height:1.5;color:#3F4D42}',
+    '.tr-preuve b{color:#1F5A2C;font-weight:800}',
+    // 3. À propos : chiffres en Bricolage Grotesque, une ligne sobre sans cartes colorées
+    '.tf-stats{display:flex' + I + ';flex-wrap:wrap' + I + ';gap:12px 0' + I + ';border-top:1px solid #E6DFCB;border-bottom:1px solid #E6DFCB;padding:20px 0}',
+    '.tf-stat{flex:1 1 180px' + I + ';padding:0 24px 0 0' + I + ';border-radius:0' + I + ';background:none' + I + ';color:#1D2A20' + I + ';overflow:visible' + I + '}',
+    '.tf-stat:nth-child(even){background:none' + I + ';color:#1D2A20' + I + '}',
+    '.tf-stat::after,.tf-stat:nth-child(even)::after{display:none' + I + '}',
+    '.tf-stat+.tf-stat{padding-left:24px' + I + ';border-left:1px solid #E6DFCB}',
+    '.tf-stat-n,.tf-stat:nth-child(even) .tf-stat-n{font-family:"Bricolage Grotesque",system-ui,sans-serif' + I + ';font-style:normal' + I + ';font-weight:800' + I + ';font-size:40px' + I + ';letter-spacing:-.02em' + I + ';color:#1F5A2C' + I + '}',
+    '.tf-stat *{color:inherit}.tf-stat .tf-stat-n{color:#1F5A2C' + I + '}',
+    '@media (max-width:560px){.tf-stat+.tf-stat{padding-left:0' + I + ';border-left:0' + I + '}.tf-stat{flex-basis:50%' + I + '}}',
+    // 12. Téléphone : 3 pastilles sur l'accueil, dégradé au bout des onglets qui défilent
+    '@media (max-width:480px){.tr-pastilles a:nth-child(n+4){display:none' + I + '}}',
+    '@media (max-width:760px){.tr-glisse.tr-suite{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}}',
+    // 11. Texte caché pour les lecteurs d'écran
+    '.tr-lecteur{position:absolute' + I + ';width:1px' + I + ';height:1px' + I + ';overflow:hidden' + I + ';clip:rect(0 0 0 0)' + I + ';white-space:nowrap' + I + '}',
+    // 1. Message « membre fondateur » après 3 pages vues : non bloquant, refermable
+    '.tr-membre{position:fixed;z-index:60;right:20px;bottom:20px;width:min(380px,calc(100vw - 32px));padding:20px 20px 18px;border-radius:16px;background:#FFFFFF;color:#1D2A20;box-shadow:0 0 0 1px #E6DFCB,0 18px 40px -18px rgba(29,42,32,.45);font:400 16px/1.45 "Bricolage Grotesque",system-ui,sans-serif;transition:opacity .25s ease,transform .25s ease}',
+    '.tr-membre[hidden]{display:none}.tr-membre.tr-entre{opacity:0;transform:translateY(12px)}',
+    '.tr-membre p{margin:0 44px 12px 0}.tr-membre p b{font-weight:800}',
+    '.tr-membre form{display:flex;gap:8px}.tr-membre input[type=email]{flex:1;min-width:0;min-height:44px;padding:0 12px;border:0;border-radius:12px;box-shadow:inset 0 0 0 1.5px #E6DFCB;font:400 16px "Bricolage Grotesque",system-ui,sans-serif;color:#1D2A20;background:#FBF7EC}',
+    '.tr-membre input[type=email]:focus-visible{outline:3px solid #F5B800;outline-offset:2px}',
+    '.tr-membre button[type=submit]{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#1F5A2C;color:#FFFFFF;font:700 16px "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}',
+    '.tr-membre .tr-membre-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:#3F4D42;font-size:22px;line-height:1;cursor:pointer}',
+    '.tr-membre .tr-membre-x:focus-visible,.tr-membre button[type=submit]:focus-visible{outline:3px solid #F5B800;outline-offset:2px}',
+    '.tr-membre small{display:block;margin-top:10px;font-size:13px;color:#5C6B5F}.tr-membre small a{color:#1F5A2C}',
+    '.tr-membre .tr-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}',
+    '.tr-membre-err{margin:8px 0 0' + I + ';font-size:14px;color:#9B2C1C}',
+    '@media (max-width:760px){.tr-membre{left:16px;right:16px;bottom:96px;width:auto}}',
+    '@media (prefers-reduced-motion: reduce){.tr-membre{transition:none}}'
+  ].join('');
+  var st = document.createElement('style'); st.id = 'tr-revue-css'; st.textContent = css;
+  (document.head || document.documentElement).appendChild(st);
+
+  function quand(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); }
+
+  // Le texte d'exemple de la recherche reste fixe (il ne « se tape » plus tout seul)
+  function rechercheFixe() {
+    var q = document.getElementById('q');
+    if (!q || q.__trFixe) return; q.__trFixe = 1;
+    var t = 'Ta ville, ton quartier ou un produit';
+    q.setAttribute('placeholder', t);
+    try { Object.defineProperty(q, 'placeholder', { configurable: true, get: function () { return t; }, set: function () {} }); } catch (e) {}
+  }
+
+  quand(function () {
+    rechercheFixe();
+
+    // 4. Accueil : les 3 cartes de chiffres deviennent une ligne ; l'épingle emoji disparaît
+    var compte = document.querySelector('.tr-pg [data-tf-compte]');
+    var bloc = compte && compte.closest('p') && compte.closest('p').parentNode;
+    if (bloc && bloc.children.length === 3 && /gratuit/.test(bloc.textContent)) {
+      var n = compte.textContent.trim() || compte.getAttribute('data-tf-compte');
+      var p = document.createElement('p'); p.className = 'tr-preuve';
+      p.innerHTML = '<b><span data-tf-compte="' + compte.getAttribute('data-tf-compte') + '">' + n + '</span> lieux</b> sur la carte · gratuit, sans inscription · chaque info datée et sourcée';
+      bloc.parentNode.replaceChild(p, bloc);
+    }
+    document.querySelectorAll('.tf-heromap span').forEach(function (s) {
+      if (s.children.length === 0 && /^\s*📍/.test(s.textContent)) s.textContent = s.textContent.replace(/^\s*📍\s*/, '');
+    });
+    // 11. L'aperçu de carte se lit comme il s'affiche
+    document.querySelectorAll('a.tf-heromap[aria-label]').forEach(function (a) { a.removeAttribute('aria-label'); });
+
+    // 10. Pastilles de l'accueil vers les pages locales
+    var pages = { 'Montreuil': '/circuit-court/montreuil', 'Paris+11e': '/circuit-court/paris-11e', 'Paris+20e': '/circuit-court/paris-20e', 'Paris+14e': '/circuit-court/paris-14e', 'Vincennes': '/circuit-court/vincennes' };
+    document.querySelectorAll('a.tf-pill[href^="/carte?q="]').forEach(function (a) {
+      var cle = a.getAttribute("href").slice(9);
+      if (pages[cle]) a.setAttribute('href', pages[cle]);
+      if (a.parentNode) a.parentNode.classList.add('tr-pastilles');
+    });
+
+    // 9. Étiquettes en capitales écrites dans la page (style en ligne)
+    document.querySelectorAll('[style*="uppercase"]').forEach(function (e) { e.classList.add('tr-sans-capitales'); });
+
+    // 11. Zone de contenu principal et titre principal
+    var racineLieu = document.querySelector('[data-tr-lieu]');
+    if (!document.querySelector('main,[role=main]') && racineLieu) racineLieu.setAttribute('role', 'main');
+    var enTete = [].filter.call(document.querySelectorAll('.w-embed header'), function (h) { return h.nextElementSibling && h.nextElementSibling.tagName === 'SECTION'; })[0];
+    if (!document.querySelector('main,[role=main]') && enTete) {
+      var pg = enTete.parentNode;
+      var haut = enTete;
+      var debut = haut ? haut.nextElementSibling : pg.firstElementChild;
+      if (debut) {
+        var m = document.createElement('main'); m.id = 'contenu';
+        var x = debut;
+        while (x && x.tagName !== 'FOOTER' && !(x.matches && x.matches('script,style,.tr-membre'))) { var suiv = x.nextElementSibling; m.appendChild(x); x = suiv; }
+        pg.insertBefore(m, x || null);
+      }
+    }
+    if (!document.querySelector('h1')) {
+      var cible = document.querySelector('main,[role=main]') || document.body;
+      var h = document.createElement('h1'); h.className = 'tr-lecteur';
+      h.textContent = (document.title || '').split(' · ')[0] || 'Terroiria';
+      cible.insertBefore(h, cible.firstChild);
+    }
+    // 11. Titre du formulaire d'inscription (cadre beehiiv chargé plus tard)
+    var essais = 0, tIf = setInterval(function () {
+      document.querySelectorAll('iframe[src*="beehiiv"]:not([title])').forEach(function (f) { f.setAttribute('title', 'Inscription à la lettre Terroiria'); });
+      if (++essais > 20) clearInterval(tIf);
+    }, 500);
+
+    // 12. Onglets qui défilent : léger dégradé tant qu'il reste des onglets à droite
+    document.querySelectorAll('.tr-glisse').forEach(function (g) {
+      function maj() { g.classList.toggle('tr-suite', g.scrollLeft + g.clientWidth < g.scrollWidth - 4); }
+      g.addEventListener('scroll', maj, { passive: true }); window.addEventListener('resize', maj); maj();
+    });
+
+    membre();
+  });
+
+  // 1. « Terroiria te plaît ? » après 3 pages vues
+  function membre() {
+    var CLE = 'tr-membre', VUES = 'tr-pages-vues', FERME = 'tr-membre-ferme', ENVOI = 'https://script.google.com/macros/s/AKfycbyjAMBteWvc80MilWZDs94ikCq6r-yDCSNaMnw2wiUsOK-fbh9zBl-RnEsB52Z-Y8MJng/exec';
+    var ls; try { ls = window.localStorage; ls.getItem(CLE); } catch (e) { return; }
+    if (/^\/(pour-les-lieux|kit|mentions-legales|signaler|404)/.test(chemin) || /[?&]lieu=/.test(location.search)) return;
+    var vues = (parseInt(ls.getItem(VUES), 10) || 0) + 1;
+    try { ls.setItem(VUES, String(vues)); } catch (e) {}
+    if (ls.getItem(CLE)) return;
+    var ferme = parseInt(ls.getItem(FERME), 10) || 0;
+    if (ferme && Date.now() - ferme < 28 * 864e5) return;
+    if (vues < 3) return;
+    setTimeout(function () {
+      if (document.querySelector('.tr-membre')) return;
+      var d = document.createElement('section');
+      d.className = 'tr-membre tr-entre'; d.setAttribute('aria-labelledby', 'tr-membre-t');
+      d.innerHTML = '<button type="button" class="tr-membre-x" aria-label="Fermer">\u00d7</button>' +
+        '<p id="tr-membre-t"><b>Terroiria te plaît ?</b> Soutiens le projet en devenant membre fondateur : c\u2019est gratuit, et tu es prévenu dès qu\u2019un lieu ouvre près de chez toi.</p>' +
+        '<form novalidate><label class="tr-lecteur" for="tr-membre-mail">Ton adresse mail</label>' +
+        '<input id="tr-membre-mail" type="email" name="email" inputmode="email" autocomplete="email" placeholder="ton.mail@exemple.fr" required>' +
+        '<input class="tr-hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+        '<button type="submit">Je deviens membre</button></form>' +
+        '<p class="tr-membre-err" role="alert" hidden>Vérifie ton adresse mail.</p>' +
+        '<small>Tu reçois la lettre Terroiria. Désinscription en un clic. <a href="/mentions-legales">Confidentialité</a></small>';
+      document.body.appendChild(d);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.remove('tr-entre'); }); });
+      function fermer(memo) {
+        if (memo) { try { ls.setItem(FERME, String(Date.now())); } catch (e) {} }
+        d.classList.add('tr-entre'); setTimeout(function () { d.remove(); }, 260);
+        document.removeEventListener('keydown', echap);
+      }
+      function echap(e) { if (e.key === 'Escape') fermer(true); }
+      document.addEventListener('keydown', echap);
+      d.querySelector('.tr-membre-x').addEventListener('click', function () { fermer(true); });
+      var f = d.querySelector('form'), champ = f.querySelector('input[type=email]'), err = d.querySelector('.tr-membre-err');
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var mail = champ.value.trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(mail)) { err.hidden = false; champ.focus(); return; }
+        try { ls.setItem(CLE, String(Date.now())); } catch (x) {}
+        var q = new URLSearchParams(location.search), src = (q.get('src') || q.get('utm_source') || 'apres-3-pages').replace(/[^a-z0-9_-]/gi, '').slice(0, 40);
+        try { fetch(ENVOI, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams({ email: mail, page: chemin + '?src=' + src, site: f.querySelector('.tr-hp').value }) }); } catch (x) {}
+        d.innerHTML = '<p role="status" style="margin:0 44px 0 0"><b>Bienvenue parmi les membres fondateurs !</b> Un mail de bienvenue arrive.</p><button type="button" class="tr-membre-x" aria-label="Fermer">\u00d7</button>';
+        d.querySelector('.tr-membre-x').addEventListener('click', function () { fermer(false); });
+        setTimeout(function () { if (d.isConnected) fermer(false); }, 6000);
+      });
+    }, 2500);
+  }
+})();
