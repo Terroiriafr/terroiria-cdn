@@ -36,6 +36,16 @@
     return TYPES[t] || null;
   }
 
+  // 0. Chiffres à côté des liens vers les autres pages locales : toujours à jour (compteurs.json, régénéré à chaque import)
+  if (window.fetch) {
+    fetch('https://cdn.jsdelivr.net/gh/terroiriafr/terroiria-cdn@main/compteurs.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (c) {
+      riche.querySelectorAll('li > a[href*="/circuit-court/"]').forEach(function (a) {
+        var s = /\/circuit-court\/([a-z0-9-]+)/.exec(a.getAttribute('href') || ''), n = s && c[s[1]], x = a.nextSibling;
+        if (n && x && x.nodeType === 3 && /^\s*\(\d+( lieux)?\)\s*$/.test(x.nodeValue)) x.nodeValue = x.nodeValue.replace(/\d+/, n);
+      });
+    }).catch(function () {});
+  }
+
   // 1. Lignes de lieux : « Nom · Type · niveau » -> badge + type en donnée
   var lieux = [];
   riche.querySelectorAll('li').forEach(function (li) {
