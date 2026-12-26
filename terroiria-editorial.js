@@ -75,6 +75,15 @@
     appliquer();
   }
 
+  // Dessins et vignettes vidéo : l'article ne donne que le nom du fichier, l'adresse complète est ajoutée ici
+  var edito = function (n) { return base + 'edito/' + n; };
+  $$('img[data-v]').forEach(function (i) { i.loading = 'lazy'; i.src = edito(i.getAttribute('data-v')); });
+  $$('.te-video[data-v]').forEach(function (v) {
+    var t = $('.te-vn', v), b = d.createElement('button'); b.type = 'button'; b.className = 'te-vb'; b.setAttribute('aria-label', 'Lire la vidéo : ' + (t ? t.textContent : ''));
+    b.innerHTML = '<img alt="" width="540" height="960" loading="lazy"><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#F5B800"/><path d="M29 22v28l23-14Z" fill="#1D2A20"/></svg>';
+    b.firstChild.src = edito(v.getAttribute('data-v')); v.insertBefore(b, v.firstChild);
+  });
+
   // Vidéos : le lecteur d'Instagram n'est chargé qu'au clic (aucun cookie avant)
   $$('.te-video[data-reel]').forEach(function (v) {
     var b = $('.te-vb', v); if (!b) return;
