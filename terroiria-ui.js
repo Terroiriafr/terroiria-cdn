@@ -223,7 +223,10 @@
 
   // 5 bis. Moments où l'on confirme : « Oui », signalement envoyé, questionnaire envoyé
   document.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('[data-tf-oui]')) notifier('Merci, c’est noté !', 'Tu aides les prochains visiteurs.');
+    if (!(e.target.closest && e.target.closest('[data-tf-oui]'))) return;
+    // Rien n'est enregistré : on remercie, sans rien promettre
+    var m = document.querySelector('[data-tf-merci] p'); if (m) m.textContent = '✓ Merci !';
+    notifier('Merci !');
   });
   var vus = new WeakSet();
   function confirmations() {

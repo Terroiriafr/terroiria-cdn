@@ -45,6 +45,12 @@
     '.tr-glisse .tf-tab{position:relative;z-index:1}',
     '.tr-glisse .tf-tab-on{background:transparent' + I + ';box-shadow:none' + I + '}',
     '.trc-chip,.tf-pill{transition:background-color .15s ease,box-shadow .15s ease,color .15s ease}',
+    // 5. Retouches du 26/12/2026 : sections qui apparaissent une seule fois, plus de mouvement permanent sur l'accueil, boutons de 44 px sur téléphone
+    '.tr-pg>section,.tf-box,.tf-in{animation:none' + I + '}',
+    '.tr-attend{opacity:0;transform:translateY(24px)}',
+    '.tr-vu{transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}',
+    '.tf-flotte span,.tf-heromap .tf-mk-sel::before{animation:none' + I + '}',
+    '@media (max-width:767px){a.tf-pill,.tf-tabs .tf-tab,.trc-vues button{min-height:44px' + I + '}.trc-vues{padding:2px' + I + '}}',
     // 3.2 Accordéons : chevron qui tourne
     'details.tr-acc-anim{overflow:hidden}',
     // 3.3 Confirmation : la coche se trace
@@ -249,7 +255,24 @@
     }, 500);
 
     membre();
+    apparitions();
   });
+
+  // 5. Les sections sous l'écran apparaissent une fois, puis restent visibles
+  function apparitions() {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var oeil = new IntersectionObserver(function (l) {
+      l.forEach(function (x) {
+        if (!x.isIntersecting && x.boundingClientRect.top > 0) return;
+        var s = x.target; oeil.unobserve(s);
+        s.classList.add('tr-vu'); s.classList.remove('tr-attend');
+        setTimeout(function () { s.classList.remove('tr-vu'); }, 700);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.tr-pg>section,.tf-box,.tf-in').forEach(function (s) {
+      if (s.getBoundingClientRect().top > window.innerHeight) { s.classList.add('tr-attend'); oeil.observe(s); }
+    });
+  }
 
   // 1. « Terroiria te plaît ? » après 3 pages vues
   function membre() {
@@ -258,6 +281,7 @@
     if (/^\/(pour-les-lieux|kit|mentions-legales|signaler|404)/.test(chemin) || /[?&]lieu=/.test(location.search)) return;
     var vues = (parseInt(ls.getItem(VUES), 10) || 0) + 1;
     try { ls.setItem(VUES, String(vues)); } catch (e) {}
+    if (/^\/carte/.test(chemin)) return; // la page compte, mais la fenêtre ne couvre jamais la carte
     if (ls.getItem(CLE)) return;
     var ferme = parseInt(ls.getItem(FERME), 10) || 0;
     if (ferme && Date.now() - ferme < 28 * 864e5) return;
