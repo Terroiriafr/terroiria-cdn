@@ -190,29 +190,27 @@ body{margin:0;background:#FBF7EC;color:#1D2A20;font-family:'Bricolage Grotesque'
 @media (prefers-reduced-motion:reduce){.te-vb svg{transition:none}}
 [data-te=article] .te-sig{margin-bottom:16px}.te-vb svg{top:72%}
 
-/* --- Police de presse et tailles réduites (26/12) : Newsreader pour ce qui se lit, Bricolage pour les visuels et les boutons --- */
-[data-te=h1],[data-te=article]>[data-te=h1],[data-te=ct],[data-te=cr],[data-te=chapo],[data-te=corps] h2,[data-te=corps] h3,[data-te=corps]>p,[data-te=corps]>ul:not([class]),[data-te=corps]>ol:not([class]),[data-te=enc] p,[data-te=enc] li,.te-etape p,[data-te=legende],[data-te=sources],.te-saison h2,.te-pres h2,.te-mes h2{font-family:'Newsreader',Georgia,'Times New Roman',serif}
-[data-te=corps]>ol:not([class])>li::before,.te-etape .te-oui,.te-etape .te-non{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+/* --- Tailles réduites (26/12) --- */
 [data-te=page]{font-size:16px}
-[data-te=h1]{font-size:46px;line-height:1.06;font-weight:700;letter-spacing:-.022em}[data-te=article]>[data-te=h1]{font-size:42px}
-[data-te=chapo]{font-size:20px;line-height:1.45}
-[data-te=corps]>p,[data-te=corps]>ul:not([class]),[data-te=corps]>ol:not([class]),.te-etape p{font-size:18px;line-height:1.58}[data-te=corps]>p{margin-bottom:16px}
-[data-te=corps] h2{margin:38px 0 12px;font-size:27px;font-weight:700;letter-spacing:-.012em;gap:10px}[data-te=corps] h2::before{width:26px;height:26px;margin-top:3px}
+[data-te=h1]{font-size:46px;line-height:1.06;font-weight:800;letter-spacing:-.03em}[data-te=article]>[data-te=h1]{font-size:42px}
+[data-te=chapo]{font-size:18px;line-height:1.45}
+[data-te=corps]>p,[data-te=corps]>ul:not([class]),[data-te=corps]>ol:not([class]),.te-etape p{font-size:16px;line-height:1.6}[data-te=corps]>p{margin-bottom:16px}
+[data-te=corps] h2{margin:38px 0 12px;font-size:27px;font-weight:800;letter-spacing:-.02em;gap:10px}[data-te=corps] h2::before{width:26px;height:26px;margin-top:3px}
 [data-te=corps]>ul:not([class])>li,[data-te=corps]>ol:not([class])>li{padding-left:34px;margin-bottom:10px}[data-te=corps]>ul:not([class])>li::before{width:10px;height:10px;left:8px;top:.6em}[data-te=corps]>ol:not([class])>li::before{width:25px;height:25px;line-height:25px;font-size:14px;top:2px}
-[data-te=enc]{padding:22px 28px 46px}[data-te=enc] [data-te=h2]{min-height:28px;margin-bottom:12px;padding:0 12px;font-size:15px}[data-te=enc] p{font-size:20px;line-height:1.42;font-weight:500}[data-te=enc] p strong{font-weight:700}[data-te=enc] li{font-size:18px;line-height:1.42}
-[data-te=ct]{font-size:20px;line-height:1.18;font-weight:700;letter-spacing:-.01em}.te-une [data-te=ct]{font-size:30px;letter-spacing:-.018em}.te-une [data-te=cr]{font-size:18px}
+[data-te=enc]{padding:22px 28px 46px}[data-te=enc] [data-te=h2]{min-height:28px;margin-bottom:12px;padding:0 12px;font-size:15px}[data-te=enc] p{font-size:18px;line-height:1.45;font-weight:600}[data-te=enc] p strong{font-weight:700}[data-te=enc] li{font-size:16px;line-height:1.42}
+[data-te=ct]{font-size:20px;line-height:1.18;font-weight:800;letter-spacing:-.015em}.te-une [data-te=ct]{font-size:30px;letter-spacing:-.018em}.te-une [data-te=cr]{font-size:16px}
 [data-te=theme],.te-oui,.te-non{min-height:25px;padding:0 10px;font-size:13px}[data-te=cd]{font-size:14px}[data-te=date],.te-sig,.te-fil,[data-te=legende],[data-te=sources],.te-som a,.te-go p,.te-dit{font-size:15px}[data-te=voir]{font-size:15px}.te-som p{font-size:15px}
-.te-saison h2,.te-pres h2,.te-mes h2{font-size:25px;font-weight:700;letter-spacing:-.012em}
+.te-saison h2,.te-pres h2,.te-mes h2{font-size:25px;font-weight:800;letter-spacing:-.02em}
 [data-te=corps] .te-codes li,[data-te=corps] .te-duo li,.te-frise li,.te-chif li{font-size:15px}.te-codes strong,.te-duo strong{font-size:18px}.te-vn{font-size:26px}
 [data-te=corps] .te-tab{width:100%;margin:0 0 20px;border-collapse:collapse;font-size:15px;line-height:1.3}.te-tab th,.te-tab td{padding:11px 12px;text-align:left;border-top:1px solid #E6DFCB;font-weight:500}.te-tab thead th{padding-top:0;border:0;color:#5C6B5F;font-size:14px;font-weight:700}.te-tab tbody th{width:52px;font-size:20px;font-weight:800;color:#1F5A2C}.te-tab tbody tr:last-child th{color:#C43D1B}
 @media (max-width:900px){
 [data-te=page]{font-size:15px}
 [data-te=h1],[data-te=article]>[data-te=h1]{font-size:28px;line-height:1.1;letter-spacing:-.018em}
-[data-te=chapo]{font-size:17px;line-height:1.42}
-[data-te=corps]>p,[data-te=corps]>ul:not([class]),[data-te=corps]>ol:not([class]),.te-etape p{font-size:17px;line-height:1.5}[data-te=corps]>p{margin-bottom:14px}
+[data-te=chapo]{font-size:16px;line-height:1.42}
+[data-te=corps]>p,[data-te=corps]>ul:not([class]),[data-te=corps]>ol:not([class]),.te-etape p{font-size:15px;line-height:1.55}[data-te=corps]>p{margin-bottom:14px}
 [data-te=corps] h2{margin:28px 0 10px;font-size:22px;gap:8px}[data-te=corps] h2::before{width:22px;height:22px;margin-top:2px}
-[data-te=enc]{padding:16px 18px 38px}[data-te=enc] [data-te=h2]{min-height:25px;font-size:13px;margin-bottom:8px}[data-te=enc] p{font-size:17px;line-height:1.42}[data-te=enc] li{font-size:16px}
-[data-te=ct]{font-size:17px}.te-une [data-te=ct]{font-size:23px}.te-une [data-te=cr]{font-size:16px}
+[data-te=enc]{padding:16px 18px 38px}[data-te=enc] [data-te=h2]{min-height:25px;font-size:13px;margin-bottom:8px}[data-te=enc] p{font-size:16px;line-height:1.42}[data-te=enc] li{font-size:15px}
+[data-te=ct]{font-size:17px}.te-une [data-te=ct]{font-size:23px}.te-une [data-te=cr]{font-size:15px}
 [data-te=date],.te-sig,.te-fil,[data-te=sources],[data-te=voir],.te-go p,.te-dit,.te-mes p,.te-pres p{font-size:14px}[data-te=legende]{font-size:13px}.te-som summary{font-size:15px}.te-som a{font-size:15px}
 .te-saison h2,.te-pres h2,.te-mes h2{font-size:20px}
 [data-te=corps] .te-codes li,[data-te=corps] .te-duo li,.te-frise li,.te-lire li,.te-vi{font-size:14px}.te-chif li{font-size:13px}.te-codes strong,.te-duo strong{font-size:16px}.te-vn{font-size:18px!important}[data-te=corps] .te-tab{font-size:14px}.te-tab th,.te-tab td{padding:10px 8px}
