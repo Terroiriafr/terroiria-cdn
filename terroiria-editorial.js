@@ -60,6 +60,7 @@
     var appliquer = function () {
       var g = lire('tr-guides'), n = 0;
       cartes.forEach(function (c) { var v = (!theme || th(c) === theme) && (!mot || sansAccent(c.textContent).indexOf(mot) > -1) && (!miens || g.indexOf(lien(c)) > -1); (c.closest('[role=listitem]') || c).classList.toggle('te-cache', !v); if (v) n++; });
+      var une = false; cartes.forEach(function (c) { var b = c.closest('[role=listitem]') || c, o = !une && !b.classList.contains('te-cache'); b.classList.toggle('te-une', o); if (o) une = true; });
       if (vide) { vide.hidden = n > 0; vide.textContent = miens ? 'Tu n’as pas encore enregistré de guide sur cet appareil.' : 'Rien ne correspond. Essaie un autre mot.'; }
     };
     if (fi) {
@@ -73,6 +74,15 @@
     var mes = $('.te-mes button'); if (mes) mes.addEventListener('click', function () { miens = !miens; mes.textContent = miens ? 'Voir tous les guides' : 'Ouvrir mes guides'; appliquer(); $('[data-te=haut]').scrollIntoView({ block: 'start' }); });
     appliquer();
   }
+
+  // Vidéos : le lecteur d'Instagram n'est chargé qu'au clic (aucun cookie avant)
+  $$('.te-video[data-reel]').forEach(function (v) {
+    var b = $('.te-vb', v); if (!b) return;
+    b.addEventListener('click', function () {
+      var f = d.createElement('iframe'); f.src = 'https://www.instagram.com/reel/' + v.getAttribute('data-reel') + '/embed/'; f.title = (b.getAttribute('aria-label') || 'Vidéo').replace('Lire la vidéo : ', 'Vidéo : ');
+      f.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture'); f.setAttribute('allowfullscreen', ''); v.classList.add('te-lu'); v.replaceChild(f, b); f.focus();
+    });
+  });
 
   // Bloc « De saison » : visible seulement si la liste du mois est prête
   var mois = new Date().getMonth() + 1;
