@@ -240,7 +240,8 @@
   var ICO_CADEAU = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>';
   var ICO_SOURCE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M8.5 13.5l2.5 2.5 4.5-5"/></svg>';
   function chiffres() {
-    var c = document.querySelector('[data-tf-compte]');
+    // Le script du compteur peut passer avant et retirer data-tf-compte : on retrouve alors le bloc par son libellé
+    var c = document.querySelector('[data-tf-compte]') || Array.prototype.filter.call(document.querySelectorAll('p > span:last-child'), function (x) { return x.textContent.trim() === 'lieux sur la carte'; })[0];
     var bloc = c && c.closest('p') && c.closest('p').parentElement;
     if (!bloc || bloc.classList.contains('trh-stats')) return;
     var ps = Array.prototype.filter.call(bloc.children, function (x) { return x.tagName === 'P'; });
@@ -292,10 +293,11 @@
       })(performance.now());
     }
     var cibles = [];
-    Array.prototype.forEach.call(nums, function (el) {
-      var fin = el.hasAttribute('data-tf-compte') ? +el.getAttribute('data-tf-compte') : 0;
-      if (!el.hasAttribute('data-tf-compte')) el.setAttribute('data-trh-suffixe', ' €');
-      cibles.push({ el: el, fin: fin, depuis: el.hasAttribute('data-tf-compte') ? 0 : 25 });
+    Array.prototype.forEach.call(nums, function (el, i) {
+      if (i) el.setAttribute('data-trh-suffixe', ' €');
+      var boite = el.parentNode;
+      // relus au moment de compter : le script du compteur peut remplacer le nombre entre-temps
+      cibles.push({ n: function () { return boite.querySelector('.trh-n'); }, fin: function () { return i ? 0 : +boite.querySelector('.trh-n').textContent.replace(/\D/g, ''); }, depuis: i ? 25 : 0 });
     });
     // Apparition en cascade quand le bloc arrive à l'écran (téléphone et ordinateur)
     if (!calme && 'IntersectionObserver' in window) {
@@ -304,7 +306,7 @@
         es.forEach(function (e) {
           if (!e.isIntersecting) return;
           io2.disconnect(); bloc.classList.remove('attente'); bloc.classList.add('vu');
-          cibles.forEach(function (c) { if (!c.el.hasAttribute('data-tf-compte')) compter(c.el, c.depuis, c.fin, 1100); });
+          cibles.forEach(function (c, i) { if (i) compter(c.n(), c.depuis, c.fin(), 1100); });
         });
       }, { threshold: .35 });
       io2.observe(bloc);
@@ -312,7 +314,7 @@
     // Survol à la souris : la carte s'incline et suit la souris, le chiffre se recompte
     if (!calme && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
       Array.prototype.forEach.call(bloc.querySelectorAll('.trh-stat'), function (carte, i) {
-        carte.addEventListener('mouseenter', function () { var c = cibles[i]; if (c) compter(c.el, c.depuis, c.fin, 700); });
+        carte.addEventListener('mouseenter', function () { var c = cibles[i]; if (c && !c.fige) { c.fige = true; compter(c.n(), c.depuis, c.fin(), 700); setTimeout(function () { c.fige = false; }, 800); } });
         carte.addEventListener('mousemove', function (e) {
           var r = carte.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
           carte.style.transform = 'perspective(700px) rotateY(' + ((x - .5) * 10).toFixed(2) + 'deg) rotateX(' + (-(y - .5) * 10).toFixed(2) + 'deg) translateY(-4px)';
